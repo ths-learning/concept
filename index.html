@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅遊與款待科概念學習</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .card-front {
+            background-color: white;
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .card-back {
+            background-color: #3b82f6;
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+            overflow-y: auto;
+        }
+
+        .action-btn {
+            transition: all 0.2s;
+        }
+        .action-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* 隱藏滾動條但保持功能 */
+        .card-back::-webkit-scrollbar {
+            width: 4px;
+        }
+        .card-back::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(248, 250, 252, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body>
+
+<div id="app" class="min-h-screen p-4 md:p-8">
+    <!-- 首頁：單元選擇 -->
+    <div id="home-view" class="max-w-6xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">旅遊與款待科概念互動學習</h1>
+            <p class="text-slate-600">請選擇學習單元</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div onclick="openModule(0)" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all group">
+                <div class="text-blue-500 text-3xl mb-4"><i class="fas fa-map-marked-alt"></i></div>
+                <h2 class="text-xl font-bold text-slate-800 group-hover:text-blue-600">1. 旅遊導論</h2>
+                <p class="text-slate-500 mt-2 text-sm">共 42 個詞彙</p>
+            </div>
+            <div onclick="openModule(1)" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all group">
+                <div class="text-purple-500 text-3xl mb-4"><i class="fas fa-briefcase"></i></div>
+                <h2 class="text-xl font-bold text-slate-800 group-hover:text-purple-600">2. 會議、獎勵、商務及展覽 (MICE)</h2>
+                <p class="text-slate-500 mt-2 text-sm">共 5 個詞彙</p>
+            </div>
+            <div onclick="openModule(2)" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all group">
+                <div class="text-orange-500 text-3xl mb-4"><i class="fas fa-hotel"></i></div>
+                <h2 class="text-xl font-bold text-slate-800 group-hover:text-orange-600">3. 款待導論</h2>
+                <p class="text-slate-500 mt-2 text-sm">共 23 個詞彙</p>
+            </div>
+            <div onclick="openModule(3)" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all group">
+                <div class="text-green-500 text-3xl mb-4"><i class="fas fa-globe-asia"></i></div>
+                <h2 class="text-xl font-bold text-slate-800 group-hover:text-green-600">4. 地理名勝</h2>
+                <p class="text-slate-500 mt-2 text-sm">共 10 個詞彙</p>
+            </div>
+            <div onclick="openModule(4)" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all group">
+                <div class="text-red-500 text-3xl mb-4"><i class="fas fa-concierge-bell"></i></div>
+                <h2 class="text-xl font-bold text-slate-800 group-hover:text-red-600">5. 客務關係及服務</h2>
+                <p class="text-slate-500 mt-2 text-sm">共 22 個詞彙</p>
+            </div>
+            <div onclick="openModule(5)" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition-all group">
+                <div class="text-teal-500 text-3xl mb-4"><i class="fas fa-chart-line"></i></div>
+                <h2 class="text-xl font-bold text-slate-800 group-hover:text-teal-600">6. 旅遊與款待業的趨勢議題</h2>
+                <p class="text-slate-500 mt-2 text-sm">共 23 個詞彙</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 內頁：學習卡片 -->
+    <div id="module-view" class="hidden max-w-7xl mx-auto">
+        <div class="sticky-nav pb-4 mb-6">
+            <button onclick="goBack()" class="mb-4 text-blue-600 font-medium flex items-center hover:underline">
+                <i class="fas fa-arrow-left mr-2"></i> 返回目錄
+            </button>
+            
+            <h2 id="module-title" class="text-2xl font-bold text-slate-800 mb-6">單元名稱</h2>
+
+            <div class="flex flex-col lg:flex-row gap-4 items-center justify-between bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <!-- 搜尋與篩選 -->
+                <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                    <div class="relative w-full md:w-64">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="search-input" oninput="handleFilter()" placeholder="搜尋詞彙..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <select id="filter-select" onchange="handleFilter()" class="border rounded-lg px-4 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">全部詞彙</option>
+                        <option value="starred">我的收藏</option>
+                        <option value="unlearned">未熟記</option>
+                    </select>
+                </div>
+
+                <!-- 工具按鈕 -->
+                <div class="flex items-center gap-2 w-full lg:w-auto overflow-x-auto pb-1 lg:pb-0">
+                    <button onclick="flipAll(true)" class="whitespace-nowrap px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm font-medium hover:bg-blue-200">
+                        全部翻轉
+                    </button>
+                    <button onclick="flipAll(false)" class="whitespace-nowrap px-4 py-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-200">
+                        全部正面
+                    </button>
+                    <button onclick="resetProgress()" class="whitespace-nowrap px-4 py-2 bg-red-50 text-red-600 rounded-lg text-sm font-medium hover:bg-red-100">
+                        重置進度
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- 卡片會動態生成到這裡 -->
+        </div>
+        
+        <div id="empty-state" class="hidden py-20 text-center text-slate-400">
+            <i class="fas fa-ghost text-5xl mb-4"></i>
+            <p>沒有找到符合條件的詞彙</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 原始資料
+    const rawData = [
+        {
+            title: "1. 旅遊導論",
+            terms: [
+                ["旅遊業整合模式", "概括旅遊業主要持分者的模型，說明旅遊業不同持分者之間的互動關係。以旅客為核心，旅遊推廣者為第一層，旅遊服務供應商為第二層，並受到社會、文化、政治、環境、經濟、科技等因素影響。"],
+                ["旅遊", "離開慣常的生活環境前往某地，並且逗留少於一年的活動，結束後會返回原居地。"],
+                ["短程旅客", "入境但是不過夜的旅客，逗留於目的地少於 24 小時的旅客。"],
+                ["聯合國世界旅遊組織 (UNWTO) 旅客行為守則", "聯合國世界旅遊組織提出的行為守則，全稱為全球旅遊業道德標準，例如對文化持開放態度、尊重人權、促進當地經濟發展、協助保護當地自然環境等。"],
+                ["旅遊形式", "按旅遊活動內容劃分成不同形式，例如閒暇式旅遊、公幹旅遊、文化旅遊、環保旅遊、學習旅遊、保健旅遊、體育旅遊、宗教朝聖、探訪親友等。"],
+                ["特殊需要的旅客", "因著不同原因需要特別服務及安排的旅客，例如高齡旅客、兒童及嬰兒、宗教信徒、懷孕旅客、體弱或身體有殘障的旅客等。"],
+                ["高恆（ Cohen ）的旅客分類方式", "以「環境泡泡」為核心的分類方式，按旅客對於置身「環境泡泡」的必要程度，或陌生環境的接納程度，劃分成四類旅客，包括旅行團群體旅客、個別的群體旅客、探險式旅客及漫遊式旅客。"],
+                ["旅行團群體旅客", "大部分時間都處身於其「環境泡泡」內。旅遊路線是預先決定的，並由導遊帶領到完全固定路線內的旅遊點及購物場所，旅客幾乎不能對旅程作任何決定。"],
+                ["個別的群體旅客", "仍然受「環境泡泡」所限制。對自己的時間和行程有相當程度的控制。不過，他們仍然會預先透過旅行代理商或使用現今流行的旅遊應用程式來安排主要行程。"],
+                ["探險式旅客", "勇於離開其「環境泡泡」，自行安排行程。他們會嘗試去一些非一般的地方，但仍尋求舒適的住宿地方及可靠的交通工具，並會保留原來生活中的基本常規及舒適。"],
+                ["漫遊式旅客", "遠離「環境泡泡」和自己國家的生活習慣。他們斷絕一切與旅遊機構如酒店、旅遊車等的連繫。漫遊式旅客並無固定行程或時間表。他們傾向自己安排全個行程。"],
+                ["環境泡泡", "旅客是否置身於一種熟悉且安全的環境氛圍，受著旅程中各樣安排所影響，例如接觸的人士、交通、住宿、用餐等，越貼近旅客原居地的旅遊安排，越能令旅客感到置身於環境泡泡之中。"],
+                ["蒲樂（ Plog ）的旅客分類方式", "以旅客的性格為核心的分類方式，可細分為保守型、接近保守型、中庸型、接近探奇型及探奇型，保守型較重視安全和熟悉，而探奇型則敢於接受挑戰和具有冒險精神。"],
+                ["保守型旅客", "較傾向抑制和不喜歡冒險。他們寧願去一些熟悉的旅遊目的地，安全和保安對他們來說是非常重要的。"],
+                ["中庸型", "並非特別喜歡冒險，但也不會抗拒嘗試新的體驗。喜歡自由行，但也會參加旅行團。"],
+                ["探奇型旅客", "比較外向及充滿自信，探索尚未開發及非一般的地方，並且喜歡接觸外國人或不同文化背景的，而不希望受制於規限的行程內。他們期望有較大自由度去探險"],
+                ["旅客流量", "量度某時間內進入或離開目的地的旅客人數或流向。"],
+                ["赫曼（ Hudman ）的旅遊動機模式", "Explanation （解釋）旅客參與旅遊活動的理論模型，包括好奇心、快樂、宗教信仰及精神審美、運動、尊重、健康、專業及公商務、親友交往、尋根等動機。"],
+                ["馬思勞（ Maslow ）的需要層次理論", "心理及社會學理論，將人類的心理需要分成五個層遞式的層次：生理、安全、社交、尊重及自我實現。可用於剖析旅遊活動需要注意的五項安排，亦可以用於解釋旅客的旅遊動機。"],
+                ["丹恩（ G.Dann ）的推拉理論", "推動因素即旅客自身慾望，拉動因素即旅遊目的地的屬性，兩者互相吸引下形成旅遊動機。"],
+                ["旅遊產品特性", "包括無形性、差異性、互補性、生產與消費不可分離性、不可保存性、不可擁有權及帶有風險等特性。"],
+                ["無形性", "無法看見、聽見、品嚐或觸摸旅遊產品 ；     購買的是旅遊帶來的體驗，體驗留存在記憶中，而無法獲得物質的所有權"],
+                ["互補性", "旅遊產品受其他旅遊產品的因素影響，每一個旅遊環節是環環緊扣"],
+                ["差異性", "由於員工的工作經驗、性格特點、工作態度都會有所不同，因此在同一情境下，不同服務人員提供的服務也不可能完全相同"],
+                ["不可保存性", "旅遊產品不能像實物產品一樣被儲存起來，以備未來出售"],
+                ["生產與消費的不可分離性", "旅遊業機構為旅客提供服務時，也正是旅客消費服務的時刻，兩者在時間上是不可分離"],
+                ["商品所有權的不可擁有及不可轉移", "交易結束之後，旅客只會獲得一段經歷，但卻不會擁有產品的擁有權"],
+                ["環境承載力", "量度環境所能承受的破壞程度，是否嚴重至環境沒法自行調節以及復原的狀態，例如旅遊業對於當地帶來的空氣污染、水質污染、固體廢物問題、自然生態破壞是否嚴重至無法短期內處理。"],
+                ["經濟承載力", "量度旅遊業在不影響當地經濟情況下，所能提供的最大經濟功能，例如旅遊業對當地物價、地價和樓價的影響。"],
+                ["社會文化承載力", "量度當地社會和居民對於旅客行為的接受程度，例如對於當地社會風俗、治安、文化等的影響。"],
+                ["旅遊業乘數效應", "以經濟學的乘數效應量度旅遊業帶來的收益，分成第一重、第二重及第三重效應。第一重涉及旅客在旅遊目的地的直接消費（如住宿餐飲、旅行團費）；第二重涉及旅遊供應商將所得收入再發放的資金（如員工薪金、企業利潤）；第三量涉及到旅遊業從業員或企業家的開支。"],
+                ["資金流失", "旅遊業的收益未能留在本地，流失到外國的企業或員工當中，例如旅遊服務供應商進口外國產品、外資企業把收益遷移回本國、外國僱員把薪金匯回自己國家。"],
+                ["示範效應", "當地受到旅客的服飾、飲食習慣及消費模式所吸引，而模仿旅客的行為。"],
+                ["評估旅遊業與環境壓力的架構", "經濟合作及發展組織提出的評估架構，以引致環境壓力的活動作為評估向度，剖析對於當地造成的問題、初步反應及深層反應，評估活動包括永久性的環境變動、殘餘廢物的製造、旅客活動、對於人口流動的影響等。"],
+                ["政府角色", "政府在旅遊業發展上擔當重要角色，例如計劃及促進、管制及監察、宣傳及推廣、直接經營相關項目等角色。"],
+                ["旅遊業統計", "一般分成四大範疇，包括地理環境、人口特性、消費心態、社會經濟。"],
+                ["簽證", "國家或地區要求入境逗留旅客完成的申請手續，一般會對不同國家或地區提供免簽證安排，受著國際關係、商務關係、安全風險、經濟效益、公共衛生、承載力等因素影響。"],
+                ["旅行代理商", "作為旅遊服務供應量及旅客之間的中介機構，主要功能包括提供旅遊資訊、增值服務、一站式購買、營銷數據、宣傳推廣等服務。"],
+                ["香港旅遊發展局", "香港政府資助的旅遊推廣機構，負責宣傳及推廣香港旅遊業、改善旅客在香港旅遊的體驗、打造香港的旅遊形象、進行市場研究及調查、直接舉辦旅遊推廣活動、實施及監管香港的酒店評級系統等。"],
+                ["旅遊業監管局", "香港的法定機構，負責規規管香港旅行代理商、導遊及領隊，包括發出、修訂、撤銷及暫時吊銷牌照，並且負責管理旅遊業賠償基金。"],
+                ["旅遊事務署", "香港文化體育及旅遊局轄下的部門，統籌政府各項旅遊業發展的事事務，以及制定相應的政策，例如訂定及公布《香港旅遊業發展藍圖 2.0 》。"],
+                ["香港貿易發展局", "香港法定機構，協助香港企業拓展全球業務，會舉辦國際展覽會、會議及商貿考察團。"]
+            ]
+        },
+        {
+            title: "2. 會議、獎勵、商務及展覽 (MICE)",
+            terms: [
+                ["會議旅遊", "為著分享資訊或商討事務而進行的旅遊活動，與會人數由可多達數千人，例子包括董事會會議、管理層會議、股東大會、培訓研討會、產品發佈會、公司集思會等。"],
+                ["獎勵旅遊", "以旅遊方式獎勵員工的傑出表現，同時亦作為建立團隊精神和凝聚力的活動。"],
+                ["大型會議 / 商務旅遊", "就不同範疇舉辦的大型會議活動，常見例子為行業大型研討會議。"],
+                ["展覽", "分成貿易展覽及消費者展覽，向潛在顧客或商戶展示新產品、服務及資訊。"],
+                ["SMART – 活動目標訂立原則", "包括明確性（ Specific ）、可衡量性（ Measurable ）、一致性（ Achievable ）、實際性（ Realistic ）及有時限性（ Timely ），確保活動目標是合理且可行。"]
+            ]
+        },
+        {
+            title: "3. 款待導論",
+            terms: [
+                ["長期住宅式酒店 / 酒店式服務住宅", "提供相對齊全的廚房設施以及有限度的管家服務，一般入住旅客的停留時間較長。"],
+                ["精品酒店", "提供較為個性化和具獨特主題的酒店服務，講求設計和生活品味。"],
+                ["旅發局的香港酒店評級系統", "按設施、地點、職員與客房比例、實際房租及商務組合評分，將酒店分成甲級高價酒店、乙級高價酒店、中價酒店及旅客賓館。"],
+                ["歐式計價", "只計算房間的價錢。"],
+                ["歐陸式計價", "計算房間及早餐的價錢。"],
+                ["修正美式計價", "計算房間及其中兩餐的價錢。"],
+                ["美式計價", "計算房間及三餐的價錢。"],
+                ["入住率", "用于衡量酒店營業狀況，計算方式為：已售出房間數量 ÷ 酒店房間總數。"],
+                ["每入住房顧客人數", "用於估計需要使用的消耗物品數量，計算方式為：顧客入住人數 ÷ 入住房總數。"],
+                ["每日平均房價 (ADR)", "用於分析訂房部銷售客房的能力和評估酒店競爭力，計算方式為：客房總收入 ÷ 入住房總數。"],
+                ["每間可銷售房收入均房價 (RevPAR)", "用於分析能否善用所有客房資源賺取收入，計算方式為：客房總收入 ÷ 酒店客房總數。"],
+                ["獨立擁有及經營", "酒店擁有者親自經營所有酒店業務，擁有較大的自主權。"],
+                ["管理合約", "酒店擁有者聘用管理公司負責酒店營運事務，需要付予管理費用。"],
+                ["特許經營", "投資者付出加盟費用，從特許經營擁有者獲得品牌使用權利以及營運資訊。"],
+                ["酒店顧客流程", "分成四個階段，包括抵埗前、抵埗、入住及離開。"],
+                ["自選餐餐單", "客人可自由選擇餐單的組合及菜式，一般是逐一項菜式收費、製作時間較長、即點即煮，以及成本相對較高。"],
+                ["套餐餐單", "客人只可按餐廳設定的套餐選擇，一般是組合收費、便於製作、相對便宜。"],
+                ["餐廳的功能區域", "分成用餐區、水吧區、食物生產區、食物貯存區、其他附屬區域及設施（附屬區域包括款接部、收銀部、員工儲物室等）。"],
+                ["餐廳的環境氣氛", "透過餐廳的不同元素營造環境氣氛，包括裝修風格、員工制服、餐廳主題及不同感官元素（視覺、觸覺、聽覺、嗅覺及溫度）。"],
+                ["生物性污染", "因為生物上的細菌、病毒或寄生蟲造成的食物污染，源頭包括人類、未經處理的食物、蟲鼠、灰塵和泥土等。"],
+                ["化學性污染", "因為化學物所造成的食物污染，源頭包括食物添加劑、殘餘農藥、獸藥、殺蟲劑、化學清潔劑、容器材料、生化毒素等。"],
+                ["物理性污染", "因為雜物或物體所造成的食物污染，源頭包括蟲鼠屍體、利器、竹籤、玻璃碎片、裝飾等。"],
+                ["食物安全五要點", "包括精明選擇、保持清潔、生熟分開、煮熟食物、安全溫度。"]
+            ]
+        },
+        {
+            title: "4. 地理名勝",
+            terms: [
+                ["本初子午線", "連接南北兩極的假想線，穿越倫敦格林威治皇家天文台「主要中星儀」所在的經線，亦稱為零度經線。"],
+                ["國際日期變更線", "一條連接南北兩極的假想線，距離本初子午線 180 度。"],
+                ["協調世界時", "採用了原子時計算時間，放棄以地球自轉作為量度標準。採用精準的原子時、短波授時訊號及衛星，確保協調世界時是一個可靠、準確的標準，可供科學及航行用途。"],
+                ["時區", "格林威治時間東面及西面共有二十四個時區，時區線並非筆直的線。"],
+                ["緯線", "與赤道平行，而地球上每一條緯線之間的距離均相等。這些假想水平線以度為單位，量度赤道以北（北緯）或以南（南緯）的距離。"],
+                ["經線", "又稱子午線，假想垂直線連接兩極。它們雖然不是平行線，但是每一條線最終匯聚於兩極，線與線之間的距離於赤道上最為寬闊。量度貫通英國格林威治的本初子午線以東或以西 0 至 180° 之間的距離。"],
+                ["成功景點的特性", "包括高品質、真實性、獨特性、吸引性、活動選擇及可達度。"],
+                ["景點分類", "可分成自然景點、活動景點、文化景點、消閒康樂及娛樂演出。"],
+                ["Kotler 及 Swarbrooke 的產品層次", "分成核心產品、支援 ( 實際 ) 產品及促成 ( 延伸 ) 產品三個層次。核心產品是旅客實質所購買的無形體驗；支援產品是無形體驗所轉換成的有形產品；促成產品是體驗核心產品時必須有的配套服務和設施。"],
+                ["物有所值的體驗", "讓旅客在主題公園感到體驗超出於付出的門票的價值，例如活動多元化、興奮和新奇的體驗、優質的服務、安全及舒適的環境等。"]
+            ]
+        },
+        {
+            title: "5. 客務關係及服務",
+            terms: [
+                ["顧客服務的性質", "包括綜合性、直接性、情緒性、時間性、應變性。"],
+                ["Parasuraman 的優質顧客服務指標", "包括可靠性、可信性、有形性、關懷性、反應性。"],
+                ["可靠性", "每次都能可靠而準確地提供承諾的服務；建基於兌現明確承諾和隱性承諾，使服務符合到顧客的期望。"],
+                ["可信性", "僱員的知識及禮貌，以及贏取顧客信任與信心的能力；建基於員工的經驗和專業水平、員工的禮貌及員工給顧客安全感。"],
+                ["有形性", "有形的設施應該視覺上俱有吸引力並應當與所提供的服務種類、所使用的服務設備、服務人員的外表、光顧服務的顧客的行為與環境氣氛要相符；建基於公司所有有形的設施，包括裝飾、傢俱、擺設、設施、設備及員工等"],
+                ["關懷性", "公司對顧客的關心及關注；建基於員工如何對待顧客、提供的個人化服務、員工與顧客的比例、員工適應能力和公司提供給顧客的必需品。"],
+                ["反應性", "願意為顧客提供及時和高效率的服務；建基於對要求的反應、服務的速度和員工具備知識及技能"],
+                ["全面優質服務", "以顧客為中心的服務模式，包括會珍視每位顧客、積極解決問題、展示競爭優勢、感謝每位職員、提高顧客要求、把握關鍵時刻等。"],
+                ["禮賓", "在人際、社會及國際的交往過程中應具有的相互表示尊重及友好的行為規範"],
+                ["禮節", "在日常生活中及特別的交際場合中，相互問候、致意、祝願、慰問的慣用形式"],
+                ["禮貌", "是人與人之間在接觸交往中，通過言談、表情、姿勢相互表示謙虛、恭敬和友好的言行規範；表現形式包括儀容、儀表、儀態、語言、談吐、衣著、服飾、髮型、面部表情、姿勢、待人接物及態度等"],
+                ["儀式", "在正式活動或場合所說及做的事情；例如，迎接外國國家元首或者政府首腦時，檢閱儀仗和鳴放禮炮、展覽會開幕或剪綵"],
+                ["忠誠度", "顧客會重複地購買某一機構或品牌的產品和服務，亦會主動向其他人推介該產品和服務。"],
+                ["忠誠度計劃", "企業或公司提供予顧客的獎勵計劃，透過累積消費讓顧客可以獲得相應的產品或服務，可分成簡單的計分計劃、級別計劃及夥伴計劃。"],
+                ["服務金三角", "顧客、公司及服務之間的相互關係，影響著顧客服務的質素。"],
+                ["Parasuraman 的服務品質差距模式", "剖析顧客期望與實際服務之間的差距，分成五類差距，包括認識差距、服務設計及標準差距、服務表現差距、溝通差距及顧客差距。"],
+                ["認識差距", "顧客期望與管理層對顧客期望的認知之間的差距"],
+                ["服務設計及標準差距", "管理層對顧客期望的認知與服務質素的規範之間的差距"],
+                ["服務表現差距", "服務質素的規範與實際所提供的服務質素之間的差距"],
+                ["溝通差距", "實際所提供的服務質素與顧客的對外溝通之間的差距"],
+                ["顧客差距", "顧客期望與接受服務後的認知之間的差距"],
+                ["不易取悅的顧客", "因著不同原因而難以取悅的顧客，包括憤怒、不滿意、猶豫不決、苛刻或專橫、粗魯或不顧及他人、喋喋不休等顧客。"]
+            ]
+        },
+        {
+            title: "6. 旅遊與款待業的趨勢議題",
+            terms: [
+                ["可持續發展旅遊業的三大支柱和十二個目標", "三大支柱包括環境可持續性、社會文化可持續性及經濟可持續性。十二個目標包括自然完整性、生物多樣性、有效運用資源、環境清潔、社會的公平性、旅遊體驗、地區管理、地區的福祉、文化獨特性、經濟上的可行性、地區性繁榮、僱員之質素。"],
+                ["自然完整性", "保持和加強當地城、鄉之風貌質素，免遭破壞及退化。"],
+                ["生物多樣性", "支持有關自然區域，棲息地 and 野生動物的會議，並盡量減少對自然區域，棲息地和野生動物的傷害。"],
+                ["有效運用資源", "在發展旅遊設施和服務的過程中，應盡量減少使用稀少和不可再生的資源。"],
+                ["環境清潔", "減少旅遊企業和旅客所產生之空氣、水及陸地污染。"],
+                ["社會的公平性", "尋求廣泛和公平的貢獻，包括改善區裡市民之個人前景、收入及對貧窮人仕之服務的大眾利益。尋求為弱勢群體帶來好處。"],
+                ["旅遊體驗", "在沒有性別、種族及殘疾歧視等問題下，向所有旅客提供安全與使其滿意充實的旅遊體驗。"],
+                ["地區管理", "賦予及授權當地社區對其轄地內的旅遊項目就管理及未來發展方面，在諮詢相關持分者後，進行規劃及決策。"],
+                ["地區的福祉", "保持和加強當地社區的生活質素，包括維持當地的社會結構、使用當地資源、開發社區福利設施，以避免任何形式的社會退化或經濟剝削。"],
+                ["文化獨特性", "尊重及增進所在社區之歷史傳統、文化、習俗和獨特性。"],
+                ["經濟上的可行性", "確保觀光地點及旅遊行業的生存能力與競爭力，使之足以持續發展以提供長遠利益。"],
+                ["地區性繁榮", "若要最大限度地發揮旅遊業對當地經濟繁榮的貢獻，這包括訪客留在本土消費的比例。"],
+                ["僱員之質素", "旅遊業作為鞏固及創造當地就業機會之數量和質量的角色，這包括沒有性別，種族，殘疾或以其他形式的歧視，向所有合資格人仕提供合理的薪酬水平、服務條件及公平的聘用。"],
+                ["全球化", "不同國家一體化程度與日俱增，減少國與國之間在政治、社會、經濟及文化等領域的差異，以及增加人們、商品、服務及資金的流動性。"],
+                ["文化同質化", "某些國家的思想、價值及生活方式傳遞至世界上其他國家，改變其他國家原有的文化，致使全球趨向一致的文化。"],
+                ["公平貿易", "貿易合作夥伴關係，在以對話、透明及尊重的基礎上，從國際貿易中尋求更大的權益。通過提供更好的交易條件，促進可持續發展，尤其是確保發展中國家被邊緣化的生產者和工人的權利。"],
+                ["過度旅遊", "到訪旅客太多對於東道國造成滋擾的現象。"],
+                ["生態旅遊", "以大自然為本的旅遊方式，兼具教育性質，可以減少自然及社會文化環境的衝突、創造地區經濟效益、製造另類的就業機會、並能提高當地人士與遊客的自然保育意識，達致保護環境的理想。"],
+                ["銀髮旅遊", "針對長者需要設計的旅遊模式。"],
+                ["嬰兒潮一代", "1946 年至 1964 年間出生的一代，約 60 歲以上的年長一輩。重視安全與保安、地點與設施屬次要。"],
+                ["X 世代", "1965 年至 1979 年間出生的一代，約 45 歲以上的中年人士。對價格敏感，要求高質價比的服務和產品。"],
+                ["Y 世代", "1980 年至 2000 年間出生的一代，約 25 歲以上的青年至中年人士。勇於嘗試非傳統旅遊方式，他們有非常明顯的群體特徵，喜歡與朋友一起出遊"],
+                ["Z 世代", "2001 年後出生的一代，亦稱為數碼世代，即現今最年輕的青少年及青年人。使用互聯網、手機等資訊設備是生活的一部分"]
+            ]
+        }
+    ];
+
+    // 狀態管理
+    let currentModuleIndex = null;
+    let userProgress = JSON.parse(localStorage.getItem('ths_progress')) || {
+        starred: {}, // { "moduleId-termIndex": true }
+        learned: {}  // { "moduleId-termIndex": true }
+    };
+
+    // 初始化視圖
+    function openModule(index) {
+        currentModuleIndex = index;
+        document.getElementById('home-view').classList.add('hidden');
+        document.getElementById('module-view').classList.remove('hidden');
+        document.getElementById('module-title').innerText = rawData[index].title;
+        renderCards();
+        window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+        document.getElementById('module-view').classList.add('hidden');
+        document.getElementById('home-view').classList.remove('hidden');
+        currentModuleIndex = null;
+    }
+
+    // 渲染卡片
+    function renderCards() {
+        const container = document.getElementById('cards-container');
+        container.innerHTML = '';
+        const searchVal = document.getElementById('search-input').value.toLowerCase();
+        const filterVal = document.getElementById('filter-select').value;
+        const terms = rawData[currentModuleIndex].terms;
+        let visibleCount = 0;
+
+        terms.forEach((item, idx) => {
+            const [term, desc] = item;
+            const key = `${currentModuleIndex}-${idx}`;
+            const isStarred = userProgress.starred[key];
+            const isLearned = userProgress.learned[key];
+
+            // 搜尋過濾
+            const matchesSearch = term.toLowerCase().includes(searchVal) || desc.toLowerCase().includes(searchVal);
+            
+            // 篩選器過濾
+            let matchesFilter = true;
+            if (filterVal === 'starred') matchesFilter = isStarred;
+            if (filterVal === 'unlearned') matchesFilter = !isLearned;
+
+            if (matchesSearch && matchesFilter) {
+                visibleCount++;
+                const card = document.createElement('div');
+                card.className = `card perspective ${isLearned ? 'opacity-80' : ''}`;
+                card.innerHTML = `
+                    <div class="card-inner" onclick="flipCard(this)">
+                        <div class="card-front">
+                            <span>${term}</span>
+                            <div class="absolute top-3 right-3 flex gap-2">
+                                <button onclick="toggleAction(event, 'starred', '${key}')" class="action-btn text-lg ${isStarred ? 'text-yellow-400' : 'text-slate-300'}">
+                                    <i class="${isStarred ? 'fas' : 'far'} fa-star"></i>
+                                </button>
+                                <button onclick="toggleAction(event, 'learned', '${key}')" class="action-btn text-lg ${isLearned ? 'text-green-500' : 'text-slate-300'}">
+                                    <i class="fas fa-check-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            ${desc}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+        });
+
+        document.getElementById('empty-state').classList.toggle('hidden', visibleCount > 0);
+    }
+
+    // 互動邏輯
+    function flipCard(el) {
+        el.parentElement.classList.toggle('card-flipped');
+    }
+
+    function toggleAction(e, type, key) {
+        e.stopPropagation(); // 防止翻轉卡片
+        userProgress[type][key] = !userProgress[type][key];
+        localStorage.setItem('ths_progress', JSON.stringify(userProgress));
+        renderCards(); // 重新渲染以更新 UI
+    }
+
+    function handleFilter() {
+        renderCards();
+    }
+
+    function flipAll(shouldShowBack) {
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            if (shouldShowBack) {
+                card.classList.add('card-flipped');
+            } else {
+                card.classList.remove('card-flipped');
+            }
+        });
+    }
+
+    function resetProgress() {
+        if (confirm('確定要重置此單元的所有學習進度（收藏及熟記標記）嗎？')) {
+            const terms = rawData[currentModuleIndex].terms;
+            terms.forEach((_, idx) => {
+                const key = `${currentModuleIndex}-${idx}`;
+                delete userProgress.starred[key];
+                delete userProgress.learned[key];
+            });
+            localStorage.setItem('ths_progress', JSON.stringify(userProgress));
+            renderCards();
+        }
+    }
+</script>
+
+</body>
+</html>
